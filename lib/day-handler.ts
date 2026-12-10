@@ -6,9 +6,9 @@ import { styleText } from 'node:util';
 
 export interface DayConfig {
   part1ExampleExpected?: number,
-  solvePart1: (text: string) => number,
+  solvePart1: (text: string, isExample: boolean) => number,
   part2ExampleExpected?: number,
-  solvePart2: (text: string) => number,
+  solvePart2: (text: string, isExample: boolean) => number,
 }
 
 async function getInputFiles(dir: string) {
@@ -30,7 +30,7 @@ export async function solveDay(dir: string, config: DayConfig) {
   const inputFile = inputFiles.includes(INPUT_FILENAME) && file(path.join(inputPath, INPUT_FILENAME));
 
   if (exampleFile) {
-    const part1ExampleValue = config.solvePart1(await exampleFile.text());
+    const part1ExampleValue = config.solvePart1(await exampleFile.text(), true);
     if (config.part1ExampleExpected) {
       if (part1ExampleValue === config.part1ExampleExpected) {
         console.log(`Part 1 ${ styleText('green', 'VALIDATED!')}`);
@@ -43,12 +43,12 @@ export async function solveDay(dir: string, config: DayConfig) {
   }
 
   if (inputFile) {
-    const part1Result = config.solvePart1(await inputFile.text());
+    const part1Result = config.solvePart1(await inputFile.text(), false);
     console.log(`Part 1: ${ styleText('bold', part1Result.toString()) }`);
   }
 
   if (exampleFile) {
-    const part2ExampleValue = config.solvePart2(await exampleFile.text());
+    const part2ExampleValue = config.solvePart2(await exampleFile.text(), true);
     if (config.part2ExampleExpected) {
       if (part2ExampleValue === config.part2ExampleExpected) {
         console.log(`Part 2 ${ styleText('green', 'VALIDATED!')}`);
@@ -61,7 +61,7 @@ export async function solveDay(dir: string, config: DayConfig) {
   }
 
   if (inputFile) {
-    const part2Result = config.solvePart2(await inputFile.text());
+    const part2Result = config.solvePart2(await inputFile.text(), false);
     console.log(`Part 2: ${ styleText('bold', part2Result.toString()) }`);
   }
 }
